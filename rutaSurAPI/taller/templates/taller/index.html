@@ -1,0 +1,570 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RutaSur | Taller Automotriz</title>
+  <link rel="stylesheet" href="{% static 'taller/css/styles.css' %}" />
+</head>
+<body>
+  <!-- ========================
+       Sitio público
+       ======================== -->
+  <div id="publicSite">
+    <header class="site-nav">
+      <div class="nav-inner">
+        <a class="brand" href="#inicio">
+          <div class="brand-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <strong>RutaSur</strong>
+            <span>Taller Automotriz</span>
+          </div>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#proceso">Proceso</a></li>
+          <li><a href="#nosotros">Flotas</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+
+        <button id="openPortalBtn" class="btn btn-primary btn-sm" type="button" onclick="openLoginOrPortal()">
+          Acceso Equipo
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section id="inicio" class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">Atención a particulares y flotas empresariales</span>
+            <h1>Mantenimiento automotriz <span>confiable y transparente</span> en cada kilómetro.</h1>
+            <p class="hero-lead">
+              En <strong>RutaSur</strong> cuidamos tu vehículo o flota con mantención preventiva,
+              reparación de frenos, diagnóstico técnico y seguimiento claro de cada orden desde el
+              ingreso hasta la entrega.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="#servicios">Ver servicios</a>
+              <a class="btn btn-outline btn-lg" href="#contacto">Cómo contactarnos</a>
+            </div>
+
+            <div class="hero-metrics">
+              <div class="hero-metric">
+                <strong>Preventiva</strong>
+                <span>Pautas por kilometraje</span>
+              </div>
+              <div class="hero-metric">
+                <strong>Frenos</strong>
+                <span>Discos, pastillas y purga</span>
+              </div>
+              <div class="hero-metric">
+                <strong>Flotas</strong>
+                <span>Camionetas y furgones</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-card-top">
+              <span>RutaSur · Servicio Técnico</span>
+              <span class="live-pill">Taller operativo</span>
+            </div>
+
+            <div class="hero-svg">
+              <svg viewBox="0 0 420 150" width="100%" fill="none" role="img" aria-label="Vehículo en revisión técnica">
+                <path d="M24 122H396" stroke="#334155" stroke-width="2" stroke-linecap="round" />
+                <path d="M58 100L74 66C79 56 89 50 100 50H228C242 50 256 56 265 67L287 93L348 99C360 100 369 109 370 120H52V110C52 105 54 102 58 100Z" fill="#1e293b" stroke="#fb923c" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M98 60H214L244 90H84L98 60Z" fill="#0f172a" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" />
+                <line x1="164" y1="60" x2="164" y2="90" stroke="#64748b" stroke-width="1.8" />
+                <circle cx="116" cy="118" r="20" fill="#0c121b" stroke="#e2e8f0" stroke-width="3" />
+                <circle cx="116" cy="118" r="8" fill="#ea580c" />
+                <circle cx="312" cy="118" r="20" fill="#0c121b" stroke="#e2e8f0" stroke-width="3" />
+                <circle cx="312" cy="118" r="8" fill="#ea580c" />
+                <path d="M352 106H366" stroke="#fde68a" stroke-width="3.5" stroke-linecap="round" />
+                <circle cx="312" cy="38" r="17" fill="rgba(234,88,12,.16)" stroke="#fb923c" stroke-width="1.6" />
+                <path d="M304 38L310 44L321 32" stroke="#fb923c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <div class="mini-grid">
+              <div class="mini-box">
+                <strong>Diagnóstico claro</strong>
+                <span>Detalle técnico antes de cada entrega.</span>
+              </div>
+              <div class="mini-box">
+                <strong>Seguimiento por folio</strong>
+                <span>Ingreso, reparación y cierre verificados.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-bar">
+        <div class="container trust-grid">
+          <div class="trust-item">
+            <div class="trust-ico">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <span>Garantía de servicio y respaldo</span>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-ico">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <span>Tiempos y presupuestos claros</span>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-ico">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+            </div>
+            <span>Historial ordenado por patente</span>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-ico">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="1" y="4" width="15" height="12" rx="2" />
+                <polygon points="16 9 20 9 23 12 23 16 16 16" />
+                <circle cx="5.5" cy="18.5" r="2.2" />
+                <circle cx="18.5" cy="18.5" r="2.2" />
+              </svg>
+            </div>
+            <span>Particulares y flotas comerciales</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="servicios" class="section">
+        <div class="container">
+          <div class="sec-head center">
+            <span class="sec-label">Nuestros servicios</span>
+            <h2>Soluciones completas para mantener tu vehículo en ruta</h2>
+            <p>Trabajamos con pautas técnicas claras y revisión detallada en cada especialidad del taller.</p>
+          </div>
+
+          <div class="services-grid">
+            <article class="card">
+              <div class="card-ico">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                </svg>
+              </div>
+              <h3>Mantención Preventiva</h3>
+              <p>Cambio de aceite, filtros, revisión general de fluidos y chequeo según pauta de kilometraje.</p>
+              <span class="tag tag-ok">Disponible</span>
+            </article>
+
+            <article class="card">
+              <div class="card-ico">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9" />
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+                </svg>
+              </div>
+              <h3>Sistema de Frenos</h3>
+              <p>Inspección y reemplazo de pastillas, rectificado de discos y purga del sistema hidráulico.</p>
+              <span class="tag tag-ok">Disponible</span>
+            </article>
+
+            <article class="card">
+              <div class="card-ico">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                  <rect x="9" y="9" width="6" height="6" />
+                </svg>
+              </div>
+              <h3>Diagnóstico Electrónico</h3>
+              <p>Escaneo computarizado y lectura de sensores para fallas de motor y control electrónico.</p>
+              <span class="tag tag-soon">En calibración</span>
+            </article>
+
+            <article class="card">
+              <div class="card-ico">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="1" y="4" width="15" height="12" rx="2" />
+                  <polygon points="16 9 20 9 23 12 23 16 16 16" />
+                  <circle cx="5.5" cy="18.5" r="2.2" />
+                  <circle cx="18.5" cy="18.5" r="2.2" />
+                </svg>
+              </div>
+              <h3>Atención a Flotas</h3>
+              <p>Revisión previa a ruta larga y mantenimiento programado para camionetas y furgones.</p>
+              <span class="tag tag-info">Empresas</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="proceso" class="section section-alt">
+        <div class="container">
+          <div class="sec-head">
+            <span class="sec-label">Cómo trabajamos</span>
+            <h2>Un proceso ordenado de principio a fin</h2>
+            <p>Cada vehículo ingresa con una orden única para que estado, diagnóstico y presupuesto estén siempre claros.</p>
+          </div>
+
+          <div class="steps-grid">
+            <article class="card">
+              <span class="step-num">01</span>
+              <h3>Recepción e ingreso</h3>
+              <p>Registramos propietario y vehículo por patente, asignando un folio único a la orden.</p>
+            </article>
+
+            <article class="card">
+              <span class="step-num">02</span>
+              <h3>Diagnóstico y reparación</h3>
+              <p>Evaluamos el requerimiento, asignamos la especialidad y actualizamos el avance en taller.</p>
+            </article>
+
+            <article class="card">
+              <span class="step-num">03</span>
+              <h3>Cierre y entrega</h3>
+              <p>Finalizamos la orden una vez verificado el diagnóstico detallado y las pruebas de seguridad.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="nosotros" class="section">
+        <div class="container about-grid">
+          <div>
+            <span class="sec-label">Sobre RutaSur</span>
+            <h2 class="about-title">Precisión técnica para quienes no pueden detener su camino</h2>
+            <p class="about-desc">
+              Atendemos vehículos particulares y unidades de trabajo, priorizando prevención mecánica,
+              seguridad en carretera y comunicación directa.
+            </p>
+            <ul class="about-list">
+              <li>
+                <span class="check">&#10003;</span>
+                <span>Atención según modelo, año y exigencia de uso.</span>
+              </li>
+              <li>
+                <span class="check">&#10003;</span>
+                <span>Historial centralizado de mantenciones por patente.</span>
+              </li>
+              <li>
+                <span class="check">&#10003;</span>
+                <span>Transparencia en el detalle de trabajos y valor final.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="fleet-box">
+            <h3>¿Operas camionetas o furgones de empresa?</h3>
+            <p>
+              Coordinamos mantenciones preventivas y revisiones de frenos para reducir detenciones
+              imprevistas y mantener tu flota operativa.
+            </p>
+            <div class="chips">
+              <span class="chip">Pickups</span>
+              <span class="chip">SUV y Sedán</span>
+              <span class="chip">Furgones de carga</span>
+              <span class="chip">Chequeo pre-ruta</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contacto" class="section contact-section">
+        <div class="container">
+          <div class="contact-card">
+            <div>
+              <span class="eyebrow" style="margin-bottom: 12px;">Contacto y atención</span>
+              <h2>Agenda tu revisión o coordina tu flota</h2>
+              <p>
+                Escríbenos indicando marca, modelo, año y servicio requerido. Si eres parte del
+                equipo, ingresa al sistema interno.
+              </p>
+              <div class="contact-actions">
+                <a class="btn btn-primary btn-lg" href="mailto:contacto@rutasur.cl">Escribir por correo</a>
+                <button class="btn btn-outline btn-lg" type="button" onclick="openLoginOrPortal()">Portal interno</button>
+              </div>
+            </div>
+
+            <div class="contact-info">
+              <div>
+                <strong>Correo</strong>
+                <span>contacto@rutasur.cl</span>
+              </div>
+              <div>
+                <strong>Horario</strong>
+                <span>Lunes a viernes · 08:30 a 18:30 hrs</span>
+              </div>
+              <div>
+                <strong>Cobertura</strong>
+                <span>Región del Maule, Chile</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>&copy; 2026 RutaSur Taller Automotriz. Todos los derechos reservados.</div>
+        <div class="footer-links">
+          <a href="#inicio">Inicio</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#proceso">Proceso</a>
+          <a href="#contacto">Contacto</a>
+          <a href="#" onclick="event.preventDefault(); openLoginOrPortal();">Acceso Equipo</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================
+       Portal interno
+       ======================== -->
+  <div id="portalView" class="portal-shell hidden">
+    <header class="portal-header">
+      <div class="portal-header-inner">
+        <a class="brand" href="#" onclick="event.preventDefault(); showPublicSite();">
+          <div class="brand-mark">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <strong>RutaSur</strong>
+            <span>Sistema de Gestión</span>
+          </div>
+        </a>
+
+        <div class="portal-actions">
+          <button class="btn btn-dark btn-sm" type="button" onclick="showPublicSite()">Ver sitio web</button>
+          <a class="btn btn-dark btn-sm" href="/admin/" target="_blank" rel="noopener">Administrar usuarios</a>
+          <span id="userChip" class="user-chip"></span>
+          <button id="logoutBtn" class="btn btn-primary btn-sm" type="button">Cerrar sesión</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="toast-wrap">
+      <div id="globalAlert" class="alert" role="alert">
+        <span id="globalAlertText"></span>
+        <button class="alert-close" type="button" onclick="hideAlert()">&times;</button>
+      </div>
+    </div>
+
+    <main class="portal-main">
+      <div class="portal-title">
+        <div>
+          <h1>Panel del Taller</h1>
+          <p>Administra órdenes de trabajo, vehículos, clientes y especialidades en tiempo real.</p>
+        </div>
+        <button class="btn btn-light btn-sm" type="button" onclick="loadAllData(true)">Actualizar datos</button>
+      </div>
+
+      <section class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Clientes</div>
+          <div id="kpiClientes" class="kpi-value">0</div>
+          <div class="kpi-sub">Cartera activa</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Servicios</div>
+          <div id="kpiCategorias" class="kpi-value">0</div>
+          <div id="kpiCategoriasSub" class="kpi-sub">0 activas / 0 en pausa</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Vehículos</div>
+          <div id="kpiVehiculos" class="kpi-value">0</div>
+          <div class="kpi-sub">Unidades registradas</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Órdenes de trabajo</div>
+          <div id="kpiOrdenes" class="kpi-value">0</div>
+          <div id="kpiOrdenesSub" class="kpi-sub">Total órdenes: $0</div>
+        </div>
+      </section>
+
+      <nav class="tabs">
+        <button class="tab-btn active" type="button" data-tab="ordenes">Órdenes de trabajo</button>
+        <button class="tab-btn" type="button" data-tab="vehiculos">Vehículos</button>
+        <button class="tab-btn" type="button" data-tab="clientes">Clientes</button>
+        <button class="tab-btn" type="button" data-tab="categorias">Categorías de servicio</button>
+      </nav>
+
+      <section id="tab-ordenes" class="panel">
+        <div class="panel-header">
+          <h3>Órdenes de trabajo</h3>
+          <div class="panel-tools">
+            <input id="search-ordenes" class="search-input" type="search" placeholder="Buscar folio, patente o diagnóstico..." oninput="renderOrdenes()" />
+            <button class="btn btn-primary btn-sm" type="button" onclick="openModal('ordenes')">+ Nueva orden</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Folio</th>
+                <th>Vehículo</th>
+                <th>Servicio</th>
+                <th>Diagnóstico</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-ordenes"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-vehiculos" class="panel hidden">
+        <div class="panel-header">
+          <h3>Vehículos registrados</h3>
+          <div class="panel-tools">
+            <input id="search-vehiculos" class="search-input" type="search" placeholder="Buscar patente, marca o dueño..." oninput="renderVehiculos()" />
+            <button class="btn btn-primary btn-sm" type="button" onclick="openModal('vehiculos')">+ Nuevo vehículo</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Patente</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Año</th>
+                <th>Propietario</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-vehiculos"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-clientes" class="panel hidden">
+        <div class="panel-header">
+          <h3>Clientes</h3>
+          <div class="panel-tools">
+            <input id="search-clientes" class="search-input" type="search" placeholder="Buscar RUT, nombre o correo..." oninput="renderClientes()" />
+            <button class="btn btn-primary btn-sm" type="button" onclick="openModal('clientes')">+ Nuevo cliente</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>RUT</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-clientes"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-categorias" class="panel hidden">
+        <div class="panel-header">
+          <h3>Categorías de servicio</h3>
+          <div class="panel-tools">
+            <button class="btn btn-light btn-sm btn-filter active" type="button" data-cat-filter="all" onclick="setCategoriaFilter('all')">Todas</button>
+            <button class="btn btn-light btn-sm btn-filter" type="button" data-cat-filter="true" onclick="setCategoriaFilter('true')">Activas</button>
+            <button class="btn btn-light btn-sm btn-filter" type="button" data-cat-filter="false" onclick="setCategoriaFilter('false')">En pausa</button>
+            <button class="btn btn-primary btn-sm" type="button" onclick="openModal('categorias')">+ Nueva categoría</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-categorias"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <div class="portal-footer">RutaSur Taller Automotriz &middot; Uso interno</div>
+  </div>
+
+  <!-- ========================
+       Modal de login
+       ======================== -->
+  <div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal modal-login">
+      <div class="modal-header">
+        <h3 id="loginModalTitle">Acceso al Portal RutaSur</h3>
+        <button class="alert-close" type="button" onclick="closeLoginModal()">&times;</button>
+      </div>
+      <form id="loginForm" novalidate>
+        <div class="modal-body">
+          <p class="modal-intro">Ingresa con tu cuenta del equipo para gestionar clientes, vehículos y órdenes.</p>
+          <div id="loginError" class="alert alert-err"></div>
+          <div class="form-group">
+            <label for="loginUsername">Usuario</label>
+            <input id="loginUsername" class="form-control" type="text" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Contraseña</label>
+            <input id="loginPassword" class="form-control" type="password" autocomplete="current-password" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-light" type="button" onclick="closeLoginModal()">Cancelar</button>
+          <button class="btn btn-primary" type="submit">Ingresar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================
+       Modal genérico CRUD
+       ======================== -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Formulario</h3>
+        <button class="alert-close" type="button" onclick="closeModal()">&times;</button>
+      </div>
+      <form id="entityForm" novalidate>
+        <div class="modal-body">
+          <div id="modalError" class="alert alert-err"></div>
+          <div id="modalFields"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-light" type="button" onclick="closeModal()">Cancelar</button>
+          <button class="btn btn-primary" type="submit">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="{% static 'taller/js/app.js' %}"></script>
+</body>
+</html>
