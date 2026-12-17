@@ -1,3 +1,10 @@
+ # eva 4 backend
+super usuario 
+Username: admin
+Email address: admin@rutasur.cl
+Password: admin2026
+
+
 # RutaSur API - Evaluacion 4 (EA_DA)
 
 API REST desarrollada con Django y Django REST Framework con autenticacion JWT y base de datos MySQL en rutasur_db para la gestion de clientes, categorias de servicio, vehiculos y ordenes de trabajo del taller mecanico RutaSur.
