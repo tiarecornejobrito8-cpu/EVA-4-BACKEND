@@ -1,0 +1,1485 @@
+{
+    "clientName": "Thunder Client",
+    "collectionName": "RutaSur API - Evaluacion 4",
+    "collectionId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+    "dateExported": "2026-12-18T19:58:18.451Z",
+    "version": "1.4",
+    "folders": [
+        {
+            "_id": "cf71a786-4bd6-4470-bac7-e8da7c98a8e7",
+            "name": "01 - Autenticacion JWT",
+            "containerId": "",
+            "created": "2026-12-17T18:16:56.158Z",
+            "sortNum": 10000
+        },
+        {
+            "_id": "73bd199d-2f10-4973-9b1a-d8f017714969",
+            "name": "02 - Clientes",
+            "containerId": "",
+            "created": "2026-12-17T18:16:56.159Z",
+            "sortNum": 20000
+        },
+        {
+            "_id": "b795be7a-133b-4893-b071-47ac599d57f7",
+            "name": "03 - Categorias de Servicio",
+            "containerId": "",
+            "created": "2026-12-17T18:16:56.160Z",
+            "sortNum": 30000
+        },
+        {
+            "_id": "83f86615-3689-4821-8635-af60ae4abf38",
+            "name": "04 - Vehiculos",
+            "containerId": "",
+            "created": "2026-12-17T18:16:56.161Z",
+            "sortNum": 40000
+        },
+        {
+            "_id": "09de8597-7443-4fb8-8017-271c79815847",
+            "name": "05 - Ordenes de Trabajo",
+            "containerId": "",
+            "created": "2026-12-17T18:16:56.163Z",
+            "sortNum": 50000
+        }
+    ],
+    "requests": [
+        {
+            "_id": "cca71c33-e936-4edd-841f-279c8975e2b6",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "cf71a786-4bd6-4470-bac7-e8da7c98a8e7",
+            "name": "1.1 Obtener Token JWT (200)",
+            "url": "http://127.0.0.1:8000/api/token/",
+            "method": "POST",
+            "sortNum": 10000,
+            "created": "2026-12-17T18:16:56.159Z",
+            "modified": "2026-12-17T18:16:56.159Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"username\": \"admin\",",
+                    "  \"password\": \"admin2026\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "14027e71-4e7a-401a-ab8a-0532db758c10",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "cf71a786-4bd6-4470-bac7-e8da7c98a8e7",
+            "name": "1.2 Refrescar Token JWT (200)",
+            "url": "http://127.0.0.1:8000/api/token/refresh/",
+            "method": "POST",
+            "sortNum": 20000,
+            "created": "2026-12-17T18:16:56.160Z",
+            "modified": "2026-12-17T18:16:56.160Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"refresh\": \"{{refresh_token}}\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "d520be6b-cb5f-49b9-9932-af8b9bb9f87e",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "cf71a786-4bd6-4470-bac7-e8da7c98a8e7",
+            "name": "1.3 Acceso sin Token JWT (401)",
+            "url": "http://127.0.0.1:8000/api/clientes/",
+            "method": "GET",
+            "sortNum": 30000,
+            "created": "2026-12-17T18:16:56.161Z",
+            "modified": "2026-12-17T18:16:56.161Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "none"
+            }
+        },
+        {
+            "_id": "f47bf6aa-e303-4c3b-937b-0a31a5c87076",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "73bd199d-2f10-4973-9b1a-d8f017714969",
+            "name": "2.1 Listar Clientes (200)",
+            "url": "http://127.0.0.1:8000/api/clientes/",
+            "method": "GET",
+            "sortNum": 40000,
+            "created": "2026-12-17T18:16:56.162Z",
+            "modified": "2026-12-17T18:16:56.162Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "c9d2b182-b4db-48fa-b893-1848f9eb6f61",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "73bd199d-2f10-4973-9b1a-d8f017714969",
+            "name": "2.2 Crear Cliente Valido (201)",
+            "url": "http://127.0.0.1:8000/api/clientes/",
+            "method": "POST",
+            "sortNum": 50000,
+            "created": "2026-12-17T18:16:56.163Z",
+            "modified": "2026-12-17T18:16:56.163Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"rut\": \"18999111-4\",",
+                    "  \"nombre\": \"Prueba Api\",",
+                    "  \"correo\": \"prueba.api@rutasur.cl\",",
+                    "  \"telefono\": \"+56977778888\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "11b36c81-7f4a-4217-a570-8d2b71bea338",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "73bd199d-2f10-4973-9b1a-d8f017714969",
+            "name": "2.3 Obtener Cliente por ID (200)",
+            "url": "http://127.0.0.1:8000/api/clientes/1/",
+            "method": "GET",
+            "sortNum": 60000,
+            "created": "2026-12-17T18:16:56.164Z",
+            "modified": "2026-12-17T18:16:56.164Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "882a3cc3-eaed-4972-a727-1de9c10fd950",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "73bd199d-2f10-4973-9b1a-d8f017714969",
+            "name": "2.4 Actualizar Cliente PUT (200)",
+            "url": "http://127.0.0.1:8000/api/clientes/1/",
+            "method": "PUT",
+            "sortNum": 70000,
+            "created": "2026-12-17T18:16:56.165Z",
+            "modified": "2026-12-17T18:16:56.165Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\r",
+                    "  \"rut\": \"12345678-9\",\r",
+                    "  \"nombre\": \"Camila Rojas Actualizada\",\r",
+                    "  \"correo\": \"camila.rojas@rutasur.cl\",\r",
+                    "  \"telefono\": \"+56911112222\"\r",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "3a8e1d8e-f573-4047-bdc5-1ea71a78dab8",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "73bd199d-2f10-4973-9b1a-d8f017714969",
+            "name": "2.5 Actualizar Cliente PATCH (200)",
+            "url": "http://127.0.0.1:8000/api/clientes/1/",
+            "method": "PATCH",
+            "sortNum": 80000,
+            "created": "2026-12-17T18:16:56.166Z",
+            "modified": "2026-12-17T18:16:56.166Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"telefono\": \"+56988889999\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "089380b0-8383-4133-877f-a539a3617f02",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "73bd199d-2f10-4973-9b1a-d8f017714969",
+            "name": "2.6 Eliminar Cliente de Prueba DELETE (204)",
+            "url": "http://127.0.0.1:8000/api/clientes/4/",
+            "method": "DELETE",
+            "sortNum": 90000,
+            "created": "2026-12-17T18:16:56.167Z",
+            "modified": "2026-12-17T18:16:56.167Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "b429e7a0-5ba0-4de7-a89f-6c4a226fa1ab",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "73bd199d-2f10-4973-9b1a-d8f017714969",
+            "name": "2.7 Error 400 - RUT sin guion",
+            "url": "http://127.0.0.1:8000/api/clientes/",
+            "method": "POST",
+            "sortNum": 100000,
+            "created": "2026-12-17T18:16:56.168Z",
+            "modified": "2026-12-17T18:16:56.168Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"rut\": \"123456789\",",
+                    "  \"nombre\": \"Cliente Sin Guion\",",
+                    "  \"correo\": \"singuion@rutasur.cl\",",
+                    "  \"telefono\": \"+56900001111\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "3fa5148b-f950-493b-8c19-38c127c8636e",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "73bd199d-2f10-4973-9b1a-d8f017714969",
+            "name": "2.8 Error 400 - RUT con espacios",
+            "url": "http://127.0.0.1:8000/api/clientes/",
+            "method": "POST",
+            "sortNum": 110000,
+            "created": "2026-12-17T18:16:56.169Z",
+            "modified": "2026-12-17T18:16:56.169Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"rut\": \"12 345 678-9\",",
+                    "  \"nombre\": \"Cliente Con Espacios\",",
+                    "  \"correo\": \"espacios@rutasur.cl\",",
+                    "  \"telefono\": \"+56900001112\"",
+                    "}"
+                ]
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "a5be39b0-98fc-4fd0-9239-292b70d4ec95",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "73bd199d-2f10-4973-9b1a-d8f017714969",
+            "name": "2.9 Error 400 - RUT y Correo duplicados",
+            "url": "http://127.0.0.1:8000/api/clientes/",
+            "method": "POST",
+            "sortNum": 120000,
+            "created": "2026-12-17T18:16:56.170Z",
+            "modified": "2026-12-17T18:16:56.170Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"rut\": \"12345678-9\",",
+                    "  \"nombre\": \"Duplicado\",",
+                    "  \"correo\": \"camila.rojas@rutasur.cl\",",
+                    "  \"telefono\": \"+56900001113\"",
+                    "}"
+                ]
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "4e93c5e2-e501-4e2f-beea-416ae3a08ee4",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "73bd199d-2f10-4973-9b1a-d8f017714969",
+            "name": "2.10 Error 404 - Cliente inexistente",
+            "url": "http://127.0.0.1:8000/api/clientes/999/",
+            "method": "GET",
+            "sortNum": 130000,
+            "created": "2026-12-17T18:16:56.171Z",
+            "modified": "2026-12-17T18:16:56.171Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "ab730ed6-f502-4b27-ad52-aca023661933",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "73bd199d-2f10-4973-9b1a-d8f017714969",
+            "name": "2.11 Error 409 - PROTECT Cliente con ordenes",
+            "url": "http://127.0.0.1:8000/api/clientes/1/",
+            "method": "DELETE",
+            "sortNum": 140000,
+            "created": "2026-12-17T18:16:56.172Z",
+            "modified": "2026-12-17T18:16:56.172Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "6c0edd9a-05da-4694-8479-5598d29951ba",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "b795be7a-133b-4893-b071-47ac599d57f7",
+            "name": "3.1 Listar Categorias (200)",
+            "url": "http://127.0.0.1:8000/api/categorias/",
+            "method": "GET",
+            "sortNum": 150000,
+            "created": "2026-12-17T18:16:56.173Z",
+            "modified": "2026-12-17T18:16:56.173Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "d59d0699-d978-4477-97e2-8d7fb2eaef46",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "b795be7a-133b-4893-b071-47ac599d57f7",
+            "name": "3.2 Filtrar Categorias Activas (200)",
+            "url": "http://127.0.0.1:8000/api/categorias/?activa=true",
+            "method": "GET",
+            "sortNum": 160000,
+            "created": "2026-12-17T18:16:56.174Z",
+            "modified": "2026-12-17T18:16:56.174Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "params": [
+                {
+                    "name": "activa",
+                    "value": "true"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "926ec2fd-00ba-45e7-b2b0-9fdfd51bc98e",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "b795be7a-133b-4893-b071-47ac599d57f7",
+            "name": "3.3 Filtrar Categorias Inactivas (200)",
+            "url": "http://127.0.0.1:8000/api/categorias/?activa=false",
+            "method": "GET",
+            "sortNum": 170000,
+            "created": "2026-12-17T18:16:56.175Z",
+            "modified": "2026-12-17T18:16:56.175Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "params": [
+                {
+                    "name": "activa",
+                    "value": "false"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "4e17155e-f043-4514-b389-315af0e1ac5c",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "b795be7a-133b-4893-b071-47ac599d57f7",
+            "name": "3.4 Error 400 - Filtro activa invalido",
+            "url": "http://127.0.0.1:8000/api/categorias/?activa=talvez",
+            "method": "GET",
+            "sortNum": 180000,
+            "created": "2026-12-17T18:16:56.176Z",
+            "modified": "2026-12-17T18:16:56.176Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "params": [
+                {
+                    "name": "activa",
+                    "value": "talvez"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "87b82636-686b-4103-8e86-74788c8a3b0d",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "b795be7a-133b-4893-b071-47ac599d57f7",
+            "name": "3.5 Crear Categoria Valida (201)",
+            "url": "http://127.0.0.1:8000/api/categorias/",
+            "method": "POST",
+            "sortNum": 190000,
+            "created": "2026-12-17T18:16:56.177Z",
+            "modified": "2026-12-17T18:16:56.177Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"nombre\": \"Alineacion y Balanceo\",",
+                    "  \"descripcion\": \"Servicio de prueba CRUD para la evaluacion.\",",
+                    "  \"activa\": true",
+                    "}"
+                ]
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "2282ede2-032c-44c8-b42e-69c5f28c6dc2",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "b795be7a-133b-4893-b071-47ac599d57f7",
+            "name": "3.6 Obtener Categoria por ID (200)",
+            "url": "http://127.0.0.1:8000/api/categorias/1/",
+            "method": "GET",
+            "sortNum": 200000,
+            "created": "2026-12-17T18:16:56.178Z",
+            "modified": "2026-12-17T18:16:56.178Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "d962a378-80d6-4b4e-a4b8-25f3230bf60a",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "b795be7a-133b-4893-b071-47ac599d57f7",
+            "name": "3.7 Actualizar Categoria PUT (200)",
+            "url": "http://127.0.0.1:8000/api/categorias/4/",
+            "method": "PUT",
+            "sortNum": 210000,
+            "created": "2026-12-17T18:16:56.179Z",
+            "modified": "2026-12-17T18:16:56.179Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"nombre\": \"Alineacion y Balanceo 3D\",",
+                    "  \"descripcion\": \"Servicio actualizado completamente con PUT.\",",
+                    "  \"activa\": true",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "62e4ee96-a105-4c9e-a814-1a2108ad29fc",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "b795be7a-133b-4893-b071-47ac599d57f7",
+            "name": "3.8 Actualizar Categoria PATCH (200)",
+            "url": "http://127.0.0.1:8000/api/categorias/4/",
+            "method": "PATCH",
+            "sortNum": 220000,
+            "created": "2026-12-17T18:16:56.180Z",
+            "modified": "2026-12-17T18:16:56.180Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"activa\": false",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "634d8bd6-08ad-482e-a3cc-6d9a4d514388",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "b795be7a-133b-4893-b071-47ac599d57f7",
+            "name": "3.9 Eliminar Categoria de Prueba DELETE (204)",
+            "url": "http://127.0.0.1:8000/api/categorias/4/",
+            "method": "DELETE",
+            "sortNum": 230000,
+            "created": "2026-12-17T18:16:56.182Z",
+            "modified": "2026-12-17T18:16:56.182Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "eda04bfd-3018-4b41-a94d-e748fa9dfa39",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "b795be7a-133b-4893-b071-47ac599d57f7",
+            "name": "3.10 Error 400 - Nombre duplicado",
+            "url": "http://127.0.0.1:8000/api/categorias/",
+            "method": "POST",
+            "sortNum": 240000,
+            "created": "2026-12-17T18:16:56.183Z",
+            "modified": "2026-12-17T18:16:56.183Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"nombre\": \"Mantencion Preventiva\",",
+                    "  \"descripcion\": \"Intento duplicado.\",",
+                    "  \"activa\": true",
+                    "}"
+                ]
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "4c02f4fc-381f-403b-9907-e90d48ea6aba",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "b795be7a-133b-4893-b071-47ac599d57f7",
+            "name": "3.11 Error 404 - Categoria inexistente",
+            "url": "http://127.0.0.1:8000/api/categorias/999/",
+            "method": "GET",
+            "sortNum": 250000,
+            "created": "2026-12-17T18:16:56.184Z",
+            "modified": "2026-12-17T18:16:56.184Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "378e8b93-6ea9-481e-ae8e-a9c4b27170df",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "b795be7a-133b-4893-b071-47ac599d57f7",
+            "name": "3.12 Error 409 - PROTECT Categoria con ordenes",
+            "url": "http://127.0.0.1:8000/api/categorias/1/",
+            "method": "DELETE",
+            "sortNum": 260000,
+            "created": "2026-12-17T18:16:56.185Z",
+            "modified": "2026-12-17T18:16:56.185Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "a27053cd-99ee-4ab7-ba68-19d75c43a3e2",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "83f86615-3689-4821-8635-af60ae4abf38",
+            "name": "4.1 Listar Vehiculos (200)",
+            "url": "http://127.0.0.1:8000/api/vehiculos/",
+            "method": "GET",
+            "sortNum": 270000,
+            "created": "2026-12-17T18:16:56.186Z",
+            "modified": "2026-12-17T18:16:56.186Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "6eff6693-5a39-4e9d-8135-a027d6cdbb2c",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "83f86615-3689-4821-8635-af60ae4abf38",
+            "name": "4.2 Crear Vehiculo Valido (201)",
+            "url": "http://127.0.0.1:8000/api/vehiculos/",
+            "method": "POST",
+            "sortNum": 280000,
+            "created": "2026-12-17T18:16:56.187Z",
+            "modified": "2026-12-17T18:16:56.187Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"patente\": \"qwer99\",",
+                    "  \"marca\": \"Chevrolet\",",
+                    "  \"modelo\": \"D-Max\",",
+                    "  \"anio\": 2023,",
+                    "  \"propietario\": 1",
+                    "}"
+                ]
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "817e5df9-bd86-4d64-a199-629b48bc031b",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "83f86615-3689-4821-8635-af60ae4abf38",
+            "name": "4.3 Obtener Vehiculo por ID (200)",
+            "url": "http://127.0.0.1:8000/api/vehiculos/1/",
+            "method": "GET",
+            "sortNum": 290000,
+            "created": "2026-12-17T18:16:56.188Z",
+            "modified": "2026-12-17T18:16:56.188Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "6250fb0e-5a6b-4b3a-bbea-3abb6c18a597",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "83f86615-3689-4821-8635-af60ae4abf38",
+            "name": "4.4 Actualizar Vehiculo PUT (200)",
+            "url": "http://127.0.0.1:8000/api/vehiculos/5/",
+            "method": "PUT",
+            "sortNum": 300000,
+            "created": "2026-12-17T18:16:56.189Z",
+            "modified": "2026-12-17T18:16:56.189Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"patente\": \"QWER99\",",
+                    "  \"marca\": \"Chevrolet\",",
+                    "  \"modelo\": \"D-Max High Country\",",
+                    "  \"anio\": 2024,",
+                    "  \"propietario\": 1",
+                    "}"
+                ]
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "75b459f6-1e14-4bca-b5a6-a5472b923f0a",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "83f86615-3689-4821-8635-af60ae4abf38",
+            "name": "4.5 Actualizar Vehiculo PATCH (200)",
+            "url": "http://127.0.0.1:8000/api/vehiculos/5/",
+            "method": "PATCH",
+            "sortNum": 310000,
+            "created": "2026-12-17T18:16:56.190Z",
+            "modified": "2026-12-17T18:16:56.190Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"anio\": 2025",
+                    "}"
+                ]
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "897dbb43-83a9-4640-b8a8-4c28be8efe96",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "83f86615-3689-4821-8635-af60ae4abf38",
+            "name": "4.6 Eliminar Vehiculo de Prueba DELETE (204)",
+            "url": "http://127.0.0.1:8000/api/vehiculos/5/",
+            "method": "DELETE",
+            "sortNum": 320000,
+            "created": "2026-12-17T18:16:56.191Z",
+            "modified": "2026-12-17T18:16:56.191Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "8b311123-8af5-4510-80a8-23f928499497",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "83f86615-3689-4821-8635-af60ae4abf38",
+            "name": "4.7 Error 400 - Patente menor a 6",
+            "url": "http://127.0.0.1:8000/api/vehiculos/",
+            "method": "POST",
+            "sortNum": 330000,
+            "created": "2026-12-17T18:16:56.192Z",
+            "modified": "2026-12-17T18:16:56.192Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"patente\": \"AB12\",",
+                    "  \"marca\": \"Kia\",",
+                    "  \"modelo\": \"Rio\",",
+                    "  \"anio\": 2022,",
+                    "  \"propietario\": 1",
+                    "}"
+                ]
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "bb261b71-96b0-4f09-ae59-e79650beddb0",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "83f86615-3689-4821-8635-af60ae4abf38",
+            "name": "4.8 Error 400 - Anio menor a 1960",
+            "url": "http://127.0.0.1:8000/api/vehiculos/",
+            "method": "POST",
+            "sortNum": 340000,
+            "created": "2026-12-17T18:16:56.193Z",
+            "modified": "2026-12-17T18:16:56.193Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"patente\": \"TEST12\",",
+                    "  \"marca\": \"Ford\",",
+                    "  \"modelo\": \"Model A\",",
+                    "  \"anio\": 1959,",
+                    "  \"propietario\": 1",
+                    "}"
+                ]
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "09cffd0d-f17c-47b9-967b-ec727cbad498",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "83f86615-3689-4821-8635-af60ae4abf38",
+            "name": "4.9 Error 400 - Anio mayor a 2027",
+            "url": "http://127.0.0.1:8000/api/vehiculos/",
+            "method": "POST",
+            "sortNum": 350000,
+            "created": "2026-12-17T18:16:56.194Z",
+            "modified": "2026-12-17T18:16:56.194Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"patente\": \"TEST13\",",
+                    "  \"marca\": \"Tesla\",",
+                    "  \"modelo\": \"Model Y\",",
+                    "  \"anio\": 2028,",
+                    "  \"propietario\": 1",
+                    "}"
+                ]
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "2cb99a38-9918-48df-80ce-4f51ae9ed4c3",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "83f86615-3689-4821-8635-af60ae4abf38",
+            "name": "4.10 Error 404 - Vehiculo inexistente",
+            "url": "http://127.0.0.1:8000/api/vehiculos/999/",
+            "method": "GET",
+            "sortNum": 360000,
+            "created": "2026-12-17T18:16:56.195Z",
+            "modified": "2026-12-17T18:16:56.195Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "0fedb8b3-93af-4805-9318-7c5fc51e9b99",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "83f86615-3689-4821-8635-af60ae4abf38",
+            "name": "4.11 Error 409 - PROTECT Vehiculo con ordenes",
+            "url": "http://127.0.0.1:8000/api/vehiculos/1/",
+            "method": "DELETE",
+            "sortNum": 370000,
+            "created": "2026-12-17T18:16:56.196Z",
+            "modified": "2026-12-17T18:16:56.196Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "ee2d7bad-e156-44f1-a927-e5df0683c4a4",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "09de8597-7443-4fb8-8017-271c79815847",
+            "name": "5.1 Listar Ordenes (200)",
+            "url": "http://127.0.0.1:8000/api/ordenes/",
+            "method": "GET",
+            "sortNum": 380000,
+            "created": "2026-12-17T18:16:56.197Z",
+            "modified": "2026-12-17T18:16:56.197Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "538c9cc3-5012-4780-9052-deb0876d23cc",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "09de8597-7443-4fb8-8017-271c79815847",
+            "name": "5.2 Crear Orden Valida (201)",
+            "url": "http://127.0.0.1:8000/api/ordenes/",
+            "method": "POST",
+            "sortNum": 390000,
+            "created": "2026-12-17T18:16:56.198Z",
+            "modified": "2026-12-17T18:16:56.198Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"folio\": \"OT-9001\",",
+                    "  \"vehiculo\": 1,",
+                    "  \"categoria\": 1,",
+                    "  \"diagnostico\": \"Revision general de prueba para endpoint POST.\",",
+                    "  \"costo_total\": \"50000.00\",",
+                    "  \"estado\": \"INGRESADA\"",
+                    "}"
+                ]
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "ab65178f-6006-4472-9b93-9b1c752db8c6",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "09de8597-7443-4fb8-8017-271c79815847",
+            "name": "5.3 Obtener Orden por ID (200)",
+            "url": "http://127.0.0.1:8000/api/ordenes/1/",
+            "method": "GET",
+            "sortNum": 400000,
+            "created": "2026-12-17T18:16:56.199Z",
+            "modified": "2026-12-17T18:16:56.199Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "ddbc1732-4cc7-49cf-822a-2f61d1d0220f",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "09de8597-7443-4fb8-8017-271c79815847",
+            "name": "5.4 Actualizar Orden PUT (200)",
+            "url": "http://127.0.0.1:8000/api/ordenes/7/",
+            "method": "PUT",
+            "sortNum": 410000,
+            "created": "2026-12-17T18:16:56.200Z",
+            "modified": "2026-12-17T18:16:56.200Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"folio\": \"OT-9001\",",
+                    "  \"vehiculo\": 1,",
+                    "  \"categoria\": 2,",
+                    "  \"diagnostico\": \"Revision y ajuste de frenos en banco de pruebas.\",",
+                    "  \"costo_total\": \"68000.00\",",
+                    "  \"estado\": \"EN_REPARACION\"",
+                    "}"
+                ]
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "1252dabc-a258-44ec-8dbb-1243535362d0",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "09de8597-7443-4fb8-8017-271c79815847",
+            "name": "5.5 Actualizar Orden PATCH a FINALIZADA (200)",
+            "url": "http://127.0.0.1:8000/api/ordenes/7/",
+            "method": "PATCH",
+            "sortNum": 420000,
+            "created": "2026-12-17T18:16:56.201Z",
+            "modified": "2026-12-17T18:16:56.201Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"estado\": \"FINALIZADA\",",
+                    "  \"diagnostico\": \"Trabajo completado y verificado en ruta sin fallas.\"",
+                    "}"
+                ]
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "a4f66ce8-7ba3-4522-9cd0-f80b7bf703b1",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "09de8597-7443-4fb8-8017-271c79815847",
+            "name": "5.6 Eliminar Orden de Prueba DELETE (204)",
+            "url": "http://127.0.0.1:8000/api/ordenes/7/",
+            "method": "DELETE",
+            "sortNum": 430000,
+            "created": "2026-12-17T18:16:56.202Z",
+            "modified": "2026-12-17T18:16:56.202Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "0da740ae-2b61-4b32-870e-c81e44052c43",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "09de8597-7443-4fb8-8017-271c79815847",
+            "name": "5.7 Error 400 - Costo total <= 0",
+            "url": "http://127.0.0.1:8000/api/ordenes/",
+            "method": "POST",
+            "sortNum": 440000,
+            "created": "2026-12-17T18:16:56.203Z",
+            "modified": "2026-12-17T18:16:56.203Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"folio\": \"OT-9002\",",
+                    "  \"vehiculo\": 1,",
+                    "  \"categoria\": 1,",
+                    "  \"diagnostico\": \"Diagnostico valido de prueba con costo cero.\",",
+                    "  \"costo_total\": \"0.00\",",
+                    "  \"estado\": \"INGRESADA\"",
+                    "}"
+                ]
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "77f63ce9-d750-4cf6-b782-d4300367b7db",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "09de8597-7443-4fb8-8017-271c79815847",
+            "name": "5.8 Error 400 - Crear con categoria inactiva",
+            "url": "http://127.0.0.1:8000/api/ordenes/",
+            "method": "POST",
+            "sortNum": 450000,
+            "created": "2026-12-17T18:16:56.204Z",
+            "modified": "2026-12-17T18:16:56.204Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"folio\": \"OT-9003\",",
+                    "  \"vehiculo\": 1,",
+                    "  \"categoria\": 3,",
+                    "  \"diagnostico\": \"Diagnostico valido de prueba con categoria inactiva.\",",
+                    "  \"costo_total\": \"45000.00\",",
+                    "  \"estado\": \"INGRESADA\"",
+                    "}"
+                ]
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "29bf1523-2e1e-41e8-8241-24aee46bd2ec",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "09de8597-7443-4fb8-8017-271c79815847",
+            "name": "5.9 Error 400 - FINALIZADA diagnostico corto",
+            "url": "http://127.0.0.1:8000/api/ordenes/",
+            "method": "POST",
+            "sortNum": 460000,
+            "created": "2026-12-17T18:16:56.205Z",
+            "modified": "2026-12-17T18:16:56.205Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"folio\": \"OT-9004\",",
+                    "  \"vehiculo\": 1,",
+                    "  \"categoria\": 1,",
+                    "  \"diagnostico\": \"Muy corto\",",
+                    "  \"costo_total\": \"45000.00\",",
+                    "  \"estado\": \"FINALIZADA\"",
+                    "}"
+                ]
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "1b9b82af-b85c-49ed-a042-a9313b0c88d9",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "09de8597-7443-4fb8-8017-271c79815847",
+            "name": "5.10 Error 400 - PATCH a categoria inactiva",
+            "url": "http://127.0.0.1:8000/api/ordenes/1/",
+            "method": "PATCH",
+            "sortNum": 470000,
+            "created": "2026-12-17T18:16:56.206Z",
+            "modified": "2026-12-17T18:16:56.206Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"categoria\": 3",
+                    "}"
+                ]
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "60143999-6833-4582-973d-f0b93f46e099",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "09de8597-7443-4fb8-8017-271c79815847",
+            "name": "5.11 Error 400 - PATCH a FINALIZADA corto",
+            "url": "http://127.0.0.1:8000/api/ordenes/3/",
+            "method": "PATCH",
+            "sortNum": 480000,
+            "created": "2026-12-17T18:16:56.207Z",
+            "modified": "2026-12-17T18:16:56.207Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"estado\": \"FINALIZADA\",",
+                    "  \"diagnostico\": \"Falta texto\"",
+                    "}"
+                ]
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        },
+        {
+            "_id": "86b8fa90-02db-4611-a75f-884528a85291",
+            "colId": "239cc12b-3080-4e53-abda-74367c1c2de8",
+            "containerId": "09de8597-7443-4fb8-8017-271c79815847",
+            "name": "5.12 Error 404 - Orden inexistente",
+            "url": "http://127.0.0.1:8000/api/ordenes/999/",
+            "method": "GET",
+            "sortNum": 490000,
+            "created": "2026-12-17T18:16:56.208Z",
+            "modified": "2026-12-17T18:16:56.208Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{access_token}}"
+            }
+        }
+    ],
+    "settings": {
+        "docs": [
+            "Coleccion de pruebas JSON para RutaSur API (Evaluacion Sumativa 4)."
+        ]
+    },
+    "ref": "GaPEJzFnrsHlI1Kvsd0AbCpeYwO-mpgDEMPh9cSt9znRjSkRQEVrnBWmsx0cC8Jjaw12cwTa_4aBsXvXsdOEQg"
+}
